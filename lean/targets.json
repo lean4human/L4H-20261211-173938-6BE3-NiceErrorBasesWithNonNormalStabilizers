@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-173938-6BE3-NiceErrorBasesWithNonNormalStabilizers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a nonzero finite-dimensional complex Hilbert space $V$, a subspace $W\\subseteq V$, and a projective error model $(G,\\pi)\\in\\mathrm{PEM}_V$ with $|G|=(\\dim V)^2$ for which\n\n$$|G|=|L_{(G,\\pi)}(W)|\\,|S_{(G,\\pi)}(W)|$$\n\nand $S_{(G,\\pi)}(W)$ is not normal in $G$?",
+          "title": "Eidesen’s Question 11.3 on non-normal stabilizers in nice error bases",
+          "value": "The question tests whether the order identity for the logical and stabilizer subgroups forces the stabilizer subgroup to be normal in a nice-error-basis model."
+        },
+        "zh": {
+          "statement": "是否存在非零有限维复 Hilbert 空间 $V$、子空间 $W\\subseteq V$ 和满足 $|G|=(\\dim V)^2$ 的射影误差模型 $(G,\\pi)\\in\\mathrm{PEM}_V$，使得\n\n$$|G|=|L_{(G,\\pi)}(W)|\\,|S_{(G,\\pi)}(W)|$$\n\n且 $S_{(G,\\pi)}(W)$ 在 $G$ 中不正规？",
+          "title": "Eidesen 问题 11.3：好误差基中的非正规稳定子群",
+          "value": "问题考察在好误差基模型中，逻辑算符群与稳定子群的阶数恒等式能否推出稳定子群的正规性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Eidesen"
+        ],
+        "locator": "arXiv:2506.01843v3. Section 11, Question 11.3, PDF p. 22, archived paper.txt lines 1304–1307.",
+        "path": "README.md",
+        "prior_credit": "Jonas Eidesen posed Question 11.3 and constructed the projective representation in Proposition 8.1. Trureturing supplies a counterexample to universal normality using a four-dimensional space and the line spanned by the all-ones vector.",
+        "revision": "b89150a237576208dd6831bba2c7eb9d0b0334fd",
+        "sha256": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e"
+      },
+      "state": "preparing",
+      "target_digest": "a78d05340a99952e2f9ba74a4f31cfd0604323836656ae6b7c2a635d035bcd89"
+    }
+  }
 }
