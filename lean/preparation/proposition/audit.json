@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At dimension zero the order equality is impossible. At dimension one the order equality forces the group to have only its identity.",
+      "clause": "domains-and-error-model",
+      "conclusion": "The implication tests normality for every choice satisfying the conditions. The negation asserts one choice with failed normality.",
+      "definitions": "An orthonormal basis identifies every finite-dimensional complex Hilbert space with EuclideanSpace over a finite index type. IsPEM bundles the three representation properties.",
+      "dependencies": "Transport along a finite group isomorphism and a unitary basis identification preserves the representation conditions, the projection equations and group order.",
+      "hypotheses": "Group and Fintype supply a finite group, and the order condition forces positive dimension because the identity gives at least one group element.",
+      "nonvacuity": "The cited counterexample uses dimension four, a group of order sixteen and a line, so the coordinate requirements admit a genuine instance.",
+      "quantifiers": "The source ranges existentially over the space, subspace and model. The Lean claim universally quantifies over their coordinates before stating normality, so its negation restores the source quantifiers.",
+      "scope_and_credit": "The quantifier range comes from the convention in Section 2.2, Definition 3.2 and Eidesen’s Question 11.3. It ranges over arbitrary subspaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient homomorphism forces the identity value to be a scalar unitary. The definition permits the same choice of projective gauge as the original text.",
+      "clause": "projective-unitary-law",
+      "conclusion": "The product of the two matrix values equals a unit phase times the value at the ordered group product, which is precisely the stated projective law.",
+      "definitions": "The product equation in Section 2.2 describes a projective representation. Taking the quotient by scalar unitaries turns the equation into the homomorphism law.",
+      "dependencies": "The positive dimension supplied by the order equation ensures scalar phases give the usual quotient of the unitary group.",
+      "hypotheses": "The finite group acts by a function into square complex matrices. Membership in the unitary group imposes the operator unitarity required by the paper.",
+      "nonvacuity": "The fixed four-dimensional representation has unitary values and supplies phases for every pair, as recorded in the upstream result.",
+      "quantifiers": "Every group element has a unitary value. Each ordered pair of group elements can have its own complex phase of modulus one.",
+      "scope_and_credit": "The definition follows Eidesen’s Section 2.2. Proposition 8.1 supplies a concrete family of representations for subsequent use.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one every unitary is scalar, so injectivity forces the group to be trivial. Dimension zero is excluded by the order condition.",
+      "clause": "projective-faithfulness",
+      "conclusion": "Equality of group elements follows from equality in the projective unitary quotient, exactly as required by injectivity of the quotient map composed with the representation.",
+      "definitions": "For two unitary operators in positive dimension, a complex scalar relating them has modulus one by preservation of the norm of a unit vector.",
+      "dependencies": "The equivalence between the Lean scalar condition and projective equality uses the representation unitarity and the positive dimension.",
+      "hypotheses": "The accompanying projective representation predicate ensures both operators are unitary and the group order condition supplies positive dimension.",
+      "nonvacuity": "The cited solution uses trace orthogonality in dimension four to establish projective faithfulness for a nontrivial group.",
+      "quantifiers": "Lean tests every pair of group elements and requires equality of the pair when their representatives differ by a scalar.",
+      "scope_and_credit": "Projective faithfulness is part of Eidesen’s definition of a projective error model and is defined by injectivity in Section 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and whole spaces satisfy the invariance premise. In dimension one these are all subspaces, so irreducibility holds for any unitary action.",
+      "clause": "irreducibility",
+      "conclusion": "The conclusion restricts invariant subspaces to the zero space and the whole space, giving the paper’s irreducibility condition.",
+      "definitions": "Matrix.toEuclideanLin gives the complex linear operator with the specified matrix in orthonormal coordinates. The bottom and top submodules represent zero and the whole space.",
+      "dependencies": "Subspace invariance is preserved by any change of orthonormal basis, so the coordinate formulation has the full Hilbert-space scope.",
+      "hypotheses": "Invariance requires the image of every vector in the subspace to lie in the same subspace for every matrix value.",
+      "nonvacuity": "The fixed counterexample proves this condition by using matrix units to show that an invariant subspace containing a nonzero vector contains the entire basis.",
+      "quantifiers": "The implication applies to every complex subspace, and its premise ranges over each element of the group and every vector of that subspace.",
+      "scope_and_credit": "This is the irreducibility definition in Eidesen’s Section 2 and the property required in Definition 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the subspace is zero or the whole space, its projection is zero or the identity, so every representation operator commutes with it.",
+      "clause": "logical-subgroup",
+      "conclusion": "Pointwise equality of the two composites gives equality of their operators and hence precisely the logical subgroup membership.",
+      "definitions": "The code subspace has an orthogonal projection. The equation in Definition 6.1 says that this projection commutes with the representation operator.",
+      "dependencies": "Operator extensionality relates the equality of linear operators to the vectorwise condition used by Lean.",
+      "hypotheses": "The group and subspace come from the same projective error model used in the source, with orthogonal projection given by starProjection.",
+      "nonvacuity": "The four-dimensional example has four logical operators, making its logical subgroup a nonempty proper subset of the finite group.",
+      "quantifiers": "For each group element, the Lean membership condition checks equality at every vector of the ambient Hilbert space.",
+      "scope_and_credit": "The logical subgroup formula is the first set in Eidesen’s Definition 6.1. The same set is used in the order condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace has all group elements as stabilizers. For the whole space, projective faithfulness gives only the identity as a stabilizer.",
+      "clause": "stabilizer-subgroup",
+      "conclusion": "The pointwise compression identity is equivalent to the equality of operators used in Definition 6.1, hence it defines the same subset.",
+      "definitions": "The projection on each side of the represented operator gives its compression. Membership in the circle multiple of the projection means equality to a unit scalar times that projection.",
+      "dependencies": "Unitarity and the norm-one compression force the image of a vector in the subspace to remain in the subspace, where the operator acts by the specified phase. The projective law then gives the subgroup property, as noted after Definition 6.1.",
+      "hypotheses": "A projective error model supplies unitary matrices and uses the same subspace and projection in the logical and stabilizer definitions.",
+      "nonvacuity": "The counterexample has a one-dimensional subspace with four stabilizers, so its stabilizer subgroup is neither trivial nor the whole group.",
+      "quantifiers": "For each candidate group element there must be a single phase of modulus one that works for every vector of the ambient space.",
+      "scope_and_credit": "Eidesen’s Definition 6.1 defines this subgroup. The upstream Lean result calculates it for a specific line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equality excludes zero dimension. At the zero subspace, both subgroups equal the whole group, so the product identity can hold only in the trivial group.",
+      "clause": "order-identities",
+      "conclusion": "These two premises leave the universal conjugation condition as the consequent. The negation gives a candidate satisfying both premises and a failed conjugation.",
+      "definitions": "The group order is Fintype.card G, the subspace group orders are Set.ncard for their finite underlying sets, and d is the complex dimension.",
+      "dependencies": "Finiteness of the ambient group makes the two Set.ncard values ordinary group orders. Fin d makes the model space have dimension d.",
+      "hypotheses": "The group order equals the square of the dimension and also the product of the two subgroup orders. Equality symmetry accounts for the displayed order of the product.",
+      "nonvacuity": "The known witness satisfies both constraints with group order sixteen, space dimension four and both subgroup orders equal to four.",
+      "quantifiers": "Both order equalities constrain the same finite group and the same chosen model and subspace. They therefore apply jointly before testing normality.",
+      "scope_and_credit": "The first equality is the paper’s nice error basis condition. The pair of equalities is stated explicitly in Eidesen’s Question 11.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace has the whole group as its stabilizer. The full space has the identity subgroup as its stabilizer by projective faithfulness. Both are automatically closed under ambient conjugation.",
+      "clause": "normality-and-polarity",
+      "conclusion": "The target affirms universal normality. Its negation gives the existential nonnormal example requested by the paper.",
+      "definitions": "For a subgroup, closure under all inner conjugations is equivalent to normality because conjugation by the inverse is also allowed.",
+      "dependencies": "This correspondence uses the subgroup fact from Definition 6.1 and classical negation of universally quantified implications.",
+      "hypotheses": "The final implication is conditioned on IsPEM and both order identities, with s required to belong to the same stabilizer subset defined by the projection.",
+      "nonvacuity": "The cited upstream statement exhibits a reflection in the stabilizer and a rotation whose conjugation sends that reflection outside, under both order identities.",
+      "quantifiers": "Lean quantifies universally over the ambient conjugating element and each stabilizer element. Negating this yields a pair with its conjugate outside the stabilizer subgroup.",
+      "scope_and_credit": "Eidesen poses the existence question in Question 11.3. He credits Klappenecker and Rötteler for the special case of his representation family used by Trureturing, whose theorem proves the negation using a line.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4846a6b7a3e34d2ed55d80af08df31bad0ee1642001e1a537f09c81c4af8c20a",
+  "repository": "lean4human/L4H-20261211-173938-6BE3-NiceErrorBasesWithNonNormalStabilizers",
+  "reviewer_operation": "site-review-mGubDEF1urfW9iNyOyoJxWrBVgpSN8FnUPL5eCdduK8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchors cover the quantified domains, projective unitarity, projective faithfulness, irreducibility, the two projection-defined subgroups, both order constraints and failure of normality. Each anchor cites continuous text from the frozen README and Target.lean. The paper supplies these obligations in Section 2.2, Definition 3.2, Definition 6.1 and Question 11.3. Because the group has an identity, its order equality forces positive dimension. Coordinate transport and classical negation give precisely the existence question on PDF page 22.",
+  "source_digest": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e",
+  "target_id": "proposition"
+}
