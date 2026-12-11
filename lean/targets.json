@@ -24,6 +24,30 @@
           "value": "问题考察在好误差基模型中，逻辑算符群与稳定子群的阶数恒等式能否推出稳定子群的正规性。"
         }
       },
+      "review": {
+        "boundary_cases": "A group has an identity, so its order cannot equal the square of zero. In dimension one the group is trivial. At the zero subspace the stabilizer is the entire group, and for the whole space it consists of the identity by projective faithfulness. Both stabilizers are normal.",
+        "correspondence": {
+          "conclusion": "The Lean consequent says that all ambient conjugates of every stabilizer element belong to the stabilizer subgroup. Failure of this consequent gives the nonnormality required in the existence question.",
+          "correspondence": "An orthonormal basis transports the Hilbert space definitions to matrices and submodules. A finite group may be transported to a finite index type. This preserves subgroup membership, orders and conjugation. Negating the universal implication classically yields the existence statement with both order hypotheses.",
+          "definitions": "The model is projectively unitary, projectively faithful and irreducible. The logical operators commute with the orthogonal projection. The stabilizers are those whose projected compression equals one unit complex multiple of the projection.",
+          "hypotheses": "The domain is a finite group acting projectively on a nonzero finite-dimensional complex Hilbert space. The model uses an arbitrary subspace. The group order equals both the square of the dimension and the product of the two subgroup orders.",
+          "reviewer": "site-review-mGubDEF1urfW9iNyOyoJxWrBVgpSN8FnUPL5eCdduK8",
+          "scope": "The explicit statement of Question 11.3 asks for a subspace. It follows the discussion of Clifford codes in Theorem 7.3, whose Clifford code hypothesis belongs to that theorem. Questions 11.1 and 11.2 are separately stated.",
+          "source_statement": "Jonas Eidesen asks in Question 11.3 on PDF page 22 of arXiv version three whether there exists a nice-error-basis projective error model and a subspace satisfying the subgroup order product identity with a nonnormal stabilizer."
+        },
+        "dependencies": "The comparison uses Section 2.2, Definition 3.2 and Definition 6.1 for meaning. The frozen file imports Mathlib for Euclidean coordinates, matrices, finite groups and finite cardinalities. The fixed upstream declaration separately provides the disproof.",
+        "domains": "The Lean statement uses natural number dimension, a finite group in Type, square complex matrices and complex submodules. Every finite group admits a model on a finite index type and every finite-dimensional complex Hilbert space admits orthonormal coordinates.",
+        "evidence": {
+          "audit_sha256": "c4456cf040070a93955169fbc581bd224c92ae64c83f56fdb1973419e05604b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4846a6b7a3e34d2ed55d80af08df31bad0ee1642001e1a537f09c81c4af8c20a"
+        },
+        "nonvacuity": "The fixed upstream result exhibits a group of order sixteen in dimension four and a one-dimensional subspace. Each subgroup has four elements, both order conditions hold, and an explicit conjugate leaves the stabilizer subgroup.",
+        "preparer": "site-publication-b89150a237576208dd6831bba2c7eb9d0b0334fd",
+        "reviewer": "site-review-mGubDEF1urfW9iNyOyoJxWrBVgpSN8FnUPL5eCdduK8",
+        "source_sha256": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e",
+        "target_digest": "a78d05340a99952e2f9ba74a4f31cfd0604323836656ae6b7c2a635d035bcd89"
+      },
       "source": {
         "authors": [
           "Jonas Eidesen"
@@ -34,7 +58,7 @@
         "revision": "b89150a237576208dd6831bba2c7eb9d0b0334fd",
         "sha256": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a78d05340a99952e2f9ba74a4f31cfd0604323836656ae6b7c2a635d035bcd89"
     }
   }
