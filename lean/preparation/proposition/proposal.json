@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a nonzero finite-dimensional complex Hilbert space $V$, a subspace $W\\subseteq V$, and a projective error model $(G,\\pi)\\in\\mathrm{PEM}_V$ with $|G|=(\\dim V)^2$ for which",
+      "id": "domains-and-error-model",
+      "lean_fragment": "  ∀ (d : ℕ) (G : Type) [Group G] [Fintype G] (π : G → Matrix (Fin d) (Fin d) ℂ)\n    (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))),\n    IsPEM π → Fintype.card G = d ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a projectively faithful irreducible projective unitary representation $\\pi$ of a finite group $G$. Thus $\\pi(x)\\pi(y)$ is a unit scalar multiple of $\\pi(xy)$ for every $x,y\\in G$",
+      "id": "projective-unitary-law",
+      "lean_fragment": "def IsProjRep (π : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ x, π x ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n    ∀ x y, ∃ c : ℂ, ‖c‖ = 1 ∧ π x * π y = c • π (x * y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the map from $G$ to the projective unitary group is injective",
+      "id": "projective-faithfulness",
+      "lean_fragment": "def ProjFaithful (π : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ x y, (∃ c : ℂ, π x = c • π y) → x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the only subspaces invariant under every $\\pi(x)$ are $0$ and $V$",
+      "id": "irreducibility",
+      "lean_fragment": "def IrredProj (π : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ U : Submodule ℂ (EuclideanSpace ℂ (Fin d)),\n    (∀ x, ∀ v ∈ U, Matrix.toEuclideanLin (π x) v ∈ U) → U = ⊥ ∨ U = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_{(G,\\pi)}(W)&=\\{x\\in G : P_W\\pi(x)=\\pi(x)P_W\\},\\\\",
+      "id": "logical-subgroup",
+      "lean_fragment": "noncomputable def logicalOps (π : G → Matrix (Fin d) (Fin d) ℂ)\n    (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))) : Set G :=\n  {x | ∀ v, W.starProjection (Matrix.toEuclideanLin (π x) v) =\n    Matrix.toEuclideanLin (π x) (W.starProjection v)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{(G,\\pi)}(W)&=\\{x\\in G : P_W\\pi(x)P_W\\in\\mathbb{T}P_W\\}.",
+      "id": "stabilizer-subgroup",
+      "lean_fragment": "noncomputable def stabilizers (π : G → Matrix (Fin d) (Fin d) ℂ)\n    (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))) : Set G :=\n  {x | ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ v,\n    W.starProjection (Matrix.toEuclideanLin (π x) (W.starProjection v)) = c • W.starProjection v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $|G|=(\\dim V)^2$ for which\n\n$$|G|=|L_{(G,\\pi)}(W)|\\,|S_{(G,\\pi)}(W)|$$",
+      "id": "order-identities",
+      "lean_fragment": "    IsPEM π → Fintype.card G = d ^ 2 →\n    (logicalOps π W).ncard * (stabilizers π W).ncard = Fintype.card G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Non-normality means that some $g\\in G$ and $s\\in S_{(G,\\pi)}(W)$ satisfy $gsg^{-1}\\notin S_{(G,\\pi)}(W)$. The Lean target states universal normality under the displayed order conditions. A disproof of that target answers Question 11.3 affirmatively.",
+      "id": "normality-and-polarity",
+      "lean_fragment": "    ∀ g : G, ∀ s ∈ stabilizers π W, g * s * g⁻¹ ∈ stabilizers π W\n\ndef wishpool_target_prop : Prop := claim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b89150a237576208dd6831bba2c7eb9d0b0334fd",
+  "reading": {
+    "en": {
+      "contribution": "The target puts the question in orthonormal coordinates and expresses the universal normality assertion by conjugation. The cited counterexample gives an affirmative answer to the existence question. It uses a line in a four-dimensional space with four logical operators and four stabilizers in a group of order sixteen.",
+      "credit": "Jonas Eidesen poses Question 11.3 and presents a family of projective representations in Proposition 8.1. He credits the example underlying the case of group order sixteen to Andreas Klappenecker and Martin Rötteler. Trureturing uses the line spanned by the all-ones vector to formalize a counterexample to universal normality.",
+      "motivation": "In a projective error model that comes from a nice error basis, the group order is the square of the space dimension. Eidesen asks whether the additional product identity involving the logical and stabilizer subgroup orders forces the stabilizer subgroup to be normal.",
+      "statement": "Does there exist a nonzero finite-dimensional complex Hilbert space $V$, a subspace $W\\subseteq V$, and a projective error model $(G,\\pi)\\in\\mathrm{PEM}_V$ with $|G|=(\\dim V)^2$ for which\n\n$$|G|=|L_{(G,\\pi)}(W)|\\,|S_{(G,\\pi)}(W)|$$\n\nand $S_{(G,\\pi)}(W)$ is not normal in $G$?",
+      "title": "Eidesen’s Question 11.3 on non-normal stabilizers in nice error bases"
+    },
+    "zh": {
+      "contribution": "冻结目标采用正交归一坐标，将普遍正规性写成在共轭下封闭。所引反例肯定回答了原文的存在性提问。该反例在四维空间中选取一条直线，其逻辑算符群和稳定子群各有四个元素，整个误差群有十六个元素。",
+      "credit": "Jonas Eidesen 提出问题 11.3，并在命题 8.1 中给出一族射影表示。他将群阶为十六的情形所沿用的例子归功于 Andreas Klappenecker 和 Martin Rötteler。Trureturing 取各坐标均为一的向量所张成的直线，形式化了普遍正规性的反例。",
+      "motivation": "在好误差基对应的射影误差模型中，群的阶等于空间维数的平方。Eidesen 询问，当逻辑算符群和稳定子群的阶数之积也等于整个群的阶时，稳定子群是否必然正规。",
+      "statement": "是否存在非零有限维复 Hilbert 空间 $V$、子空间 $W\\subseteq V$ 和满足 $|G|=(\\dim V)^2$ 的射影误差模型 $(G,\\pi)\\in\\mathrm{PEM}_V$，使得\n\n$$|G|=|L_{(G,\\pi)}(W)|\\,|S_{(G,\\pi)}(W)|$$\n\n且 $S_{(G,\\pi)}(W)$ 在 $G$ 中不正规？",
+      "title": "Eidesen 问题 11.3：好误差基中的非正规稳定子群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-173938-6BE3-NiceErrorBasesWithNonNormalStabilizers",
+  "review_scope": {
+    "boundary_cases": "A group has an identity, so its order cannot equal the square of zero. In dimension one the group is trivial. At the zero subspace the stabilizer is the entire group, and for the whole space it consists of the identity by projective faithfulness. Both stabilizers are normal.",
+    "correspondence": {
+      "conclusion": "The Lean consequent says that all ambient conjugates of every stabilizer element belong to the stabilizer subgroup. Failure of this consequent gives the nonnormality required in the existence question.",
+      "correspondence": "An orthonormal basis transports the Hilbert space definitions to matrices and submodules. A finite group may be transported to a finite index type. This preserves subgroup membership, orders and conjugation. Negating the universal implication classically yields the existence statement with both order hypotheses.",
+      "definitions": "The model is projectively unitary, projectively faithful and irreducible. The logical operators commute with the orthogonal projection. The stabilizers are those whose projected compression equals one unit complex multiple of the projection.",
+      "hypotheses": "The domain is a finite group acting projectively on a nonzero finite-dimensional complex Hilbert space. The model uses an arbitrary subspace. The group order equals both the square of the dimension and the product of the two subgroup orders.",
+      "reviewer": "site-review-mGubDEF1urfW9iNyOyoJxWrBVgpSN8FnUPL5eCdduK8",
+      "scope": "The explicit statement of Question 11.3 asks for a subspace. It follows the discussion of Clifford codes in Theorem 7.3, whose Clifford code hypothesis belongs to that theorem. Questions 11.1 and 11.2 are separately stated.",
+      "source_statement": "Jonas Eidesen asks in Question 11.3 on PDF page 22 of arXiv version three whether there exists a nice-error-basis projective error model and a subspace satisfying the subgroup order product identity with a nonnormal stabilizer."
+    },
+    "dependencies": "The comparison uses Section 2.2, Definition 3.2 and Definition 6.1 for meaning. The frozen file imports Mathlib for Euclidean coordinates, matrices, finite groups and finite cardinalities. The fixed upstream declaration separately provides the disproof.",
+    "domains": "The Lean statement uses natural number dimension, a finite group in Type, square complex matrices and complex submodules. Every finite group admits a model on a finite index type and every finite-dimensional complex Hilbert space admits orthonormal coordinates.",
+    "nonvacuity": "The fixed upstream result exhibits a group of order sixteen in dimension four and a one-dimensional subspace. Each subgroup has four elements, both order conditions hold, and an explicit conjugate leaves the stabilizer subgroup.",
+    "preparer": "site-publication-b89150a237576208dd6831bba2c7eb9d0b0334fd",
+    "reviewer": "site-review-mGubDEF1urfW9iNyOyoJxWrBVgpSN8FnUPL5eCdduK8",
+    "source_sha256": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e",
+    "target_digest": "a78d05340a99952e2f9ba74a4f31cfd0604323836656ae6b7c2a635d035bcd89"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Eidesen"
+    ],
+    "locator": "arXiv:2506.01843v3. Section 11, Question 11.3, PDF p. 22, archived paper.txt lines 1304–1307.",
+    "path": "README.md",
+    "prior_credit": "Jonas Eidesen posed Question 11.3 and constructed the projective representation in Proposition 8.1. Trureturing supplies a counterexample to universal normality using a four-dimensional space and the line spanned by the all-ones vector.",
+    "revision": "b89150a237576208dd6831bba2c7eb9d0b0334fd",
+    "sha256": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e"
+  },
+  "source_digest": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e",
+  "sources": {
+    "README.md": {
+      "sha256": "ef3eec3b4762943664e5a401d9546c7048dc86e709de3f845ae2018f3bd35a9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.GroupTheory.SpecificGroups.Dihedral\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\n\nopen Matrix\n\nvariable {G : Type} [Group G] {d : ℕ}\n\ndef IsProjRep (π : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ x, π x ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n    ∀ x y, ∃ c : ℂ, ‖c‖ = 1 ∧ π x * π y = c • π (x * y)\n\ndef ProjFaithful (π : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ x y, (∃ c : ℂ, π x = c • π y) → x = y\n\ndef IrredProj (π : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ U : Submodule ℂ (EuclideanSpace ℂ (Fin d)),\n    (∀ x, ∀ v ∈ U, Matrix.toEuclideanLin (π x) v ∈ U) → U = ⊥ ∨ U = ⊤\n\ndef IsPEM (π : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  IsProjRep π ∧ ProjFaithful π ∧ IrredProj π\n\nnoncomputable def logicalOps (π : G → Matrix (Fin d) (Fin d) ℂ)\n    (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))) : Set G :=\n  {x | ∀ v, W.starProjection (Matrix.toEuclideanLin (π x) v) =\n    Matrix.toEuclideanLin (π x) (W.starProjection v)}\n\nnoncomputable def stabilizers (π : G → Matrix (Fin d) (Fin d) ℂ)\n    (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))) : Set G :=\n  {x | ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ v,\n    W.starProjection (Matrix.toEuclideanLin (π x) (W.starProjection v)) = c • W.starProjection v}\n\ndef claim : Prop :=\n  ∀ (d : ℕ) (G : Type) [Group G] [Fintype G] (π : G → Matrix (Fin d) (Fin d) ℂ)\n    (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))),\n    IsPEM π → Fintype.card G = d ^ 2 →\n    (logicalOps π W).ncard * (stabilizers π W).ncard = Fintype.card G →\n    ∀ g : G, ∀ s ∈ stabilizers π W, g * s * g⁻¹ ∈ stabilizers π W\n\ndef wishpool_target_prop : Prop := claim\n",
+    "state": "preparing",
+    "target_digest": "a78d05340a99952e2f9ba74a4f31cfd0604323836656ae6b7c2a635d035bcd89"
+  },
+  "target_id": "proposition"
+}
